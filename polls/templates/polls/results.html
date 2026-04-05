@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результаты</title>
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+    <link rel="stylesheet" href="{% static 'polls/results.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div style="margin-bottom: 20px;">
+            <a href="{% url 'polls:index' %}" class="home-btn">← На главную</a>
+        </div>
+
+        <h1>Результаты опроса</h1>
+        <div class="question-text">{{ question.question_text }}</div>
+        
+        <ul class="results-list">
+            {% for choice in choices %}
+                <li>
+                    <span class="choice-name">{{ choice.choice_text }}</span>
+                    <span class="choice-votes">{{ choice.votes }} голос(а/ов)</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: {% widthratio choice.votes total_votes 100 %}%;">
+                            {% widthratio choice.votes total_votes 100 %}%
+                        </div>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+        
+        <a href="{% url 'polls:detail' question.id %}" class="btn back-link">Проголосовать снова</a>
+    </div>
+</body>
+</html>

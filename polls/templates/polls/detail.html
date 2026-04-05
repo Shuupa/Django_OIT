@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Голосование</title>
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+    <link rel="stylesheet" href="{% static 'polls/detail.css' %}">
+</head>
+<body>
+    <div class="container">
+        <!-- Кнопка "На главную" -->
+        <div style="margin-bottom: 20px;">
+            <a href="{% url 'polls:index' %}" class="home-btn">← На главную</a>
+        </div>
+
+        <div class="question-text">
+            {{ question.question_text }}
+        </div>
+        
+        {% if error_message %}
+            <div class="error">{{ error_message }}</div>
+        {% endif %}
+
+        <form action="{% url 'polls:vote' question.id %}" method="post">
+            {% csrf_token %}
+            {% for choice in question.choice_set.all %}
+                <div class="choice-group">
+                    <input type="radio" name="choice" id="choice{{ forloop.counter }}" value="{{ choice.id }}">
+                    <label for="choice{{ forloop.counter }}">{{ choice.choice_text }}</label>
+                </div>
+            {% endfor %}
+            <input type="submit" value="Проголосовать">
+        </form>
+    </div>
+</body>
+</html>

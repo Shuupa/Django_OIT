@@ -1,0 +1,73 @@
+/* Стили для главной страницы */
+.question-list {
+    list-style: none;
+    margin-top: 30px;
+}
+
+.question-list li {
+    margin: 18px 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ffffff, #f8f9ff);
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    border: 1px solid #e0e7ff;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.question-list li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+    border-color: #667eea;
+}
+
+.question-list li a {
+    text-decoration: none;
+    color: #1a1a2e;
+    font-size: 1.1em;
+    font-weight: 500;
+    display: block;
+    padding: 20px 25px;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.question-list li a::before {
+    content: '📋';
+    margin-right: 12px;
+    font-size: 1.2em;
+}
+
+.question-list li a::after {
+    content: '→';
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    color: #667eea;
+    font-weight: bold;
+}
+
+.question-list li:hover a::after {
+    opacity: 1;
+    transform: translateY(-50%) translateX(5px);
+}
+
+.empty-message {
+    text-align: center;
+    padding: 60px 40px;
+    background: linear-gradient(135deg, #f8f9ff, #ffffff);
+    border-radius: 25px;
+    color: #888;
+    font-size: 1.2em;
+    border: 2px dashed #cbd5e1;
+}
+
+.empty-message::before {
+    content: '📭';
+    display: block;
+    font-size: 3em;
+    margin-bottom: 15px;
+}
